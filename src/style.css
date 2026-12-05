@@ -123,20 +123,27 @@ a { color: inherit; }
   background: linear-gradient(180deg, var(--ink) 20%, var(--neon) 60%, var(--neon2) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.pf-portrait {
-  position: absolute; right: var(--pad); bottom: 0; z-index: 2;
-}
-.pf-portrait img { height: min(76vh, 640px); width: auto; }
-.pf-portrait figcaption {
-  display: flex; justify-content: space-between; margin-top: var(--s2);
-  font-family: 'PfMono', monospace; font-size: 10px; letter-spacing: .24em; color: var(--mute);
-}
 .pf-who { grid-column: 1 / 8; grid-row: 3; align-self: end; position: relative; z-index: 3; }
 .pf-who h1 { font-family: 'PfDisplay', 'PfSans', sans-serif; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: .02em; }
 .pf-role { position: relative; height: 1.4em; margin-top: var(--s1); font-family: 'PfMono', monospace; font-size: clamp(11px, 1.1vw, 14px); letter-spacing: .3em; color: var(--neon2); text-shadow: 0 0 12px rgba(45, 226, 230, .6); }
 .pf-role span { position: absolute; inset: 0; opacity: 0; }
 .pf-role span:first-child { opacity: 1; }
 .pf-who-r { grid-column: 1 / 8; grid-row: 4; align-self: end; color: var(--mute); font-family: 'PfMono', monospace; font-size: 10px; letter-spacing: .28em; }
+
+/* ---------- hero background (restyled portrait) ---------- */
+.pf-cover { position: relative; overflow: hidden; isolation: isolate; }
+.pf-cover-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.pf-cover-bg img { position: absolute; right: -2vw; bottom: 0; height: 104%; width: auto; max-width: none; object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%), linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%), linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%); mask-composite: intersect;
+  filter: saturate(1.1) contrast(1.04); }
+.pf-cover-bg::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(60% 70% at 78% 40%, rgba(124,77,255,.22), transparent 70%), radial-gradient(40% 50% at 92% 80%, rgba(45,226,230,.16), transparent 70%); mix-blend-mode: screen; }
+.pf-cover-bg::after { content: ""; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(90deg, var(--bg, #06060a) 0%, rgba(6,6,10,.7) 28%, transparent 55%); }
+.pf-cover > *:not(.pf-cover-bg) { position: relative; z-index: 3; }
+.pf-giant, .pf-who, .pf-who-r { text-shadow: 0 2px 24px rgba(6,6,10,.7); }
+.pf-cover .pf-kinetic { grid-column: 1 / 8; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
 
 /* ---------- about ---------- */
 .pf-about .pf-focus { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
@@ -227,11 +234,16 @@ a { color: inherit; }
 
 /* ---------- mobile ---------- */
 @media (max-width: 900px) {
+  .pf-cover { min-height: 100svh; align-content: start; grid-template-rows: none; grid-auto-rows: min-content; }
+  .pf-cover .pf-kinetic { grid-column: 1 / -1; margin-top: var(--s2); -webkit-mask-image: none; mask-image: none; opacity: .75; }
+  .pf-cover .pf-who { position: absolute; margin: 0; left: 0; right: 0; bottom: 120px; }
+  .pf-cover .pf-who-r { position: absolute; margin: 0; left: 0; bottom: 84px; }
+  .pf-cover-bg img { right: 50%; transform: translateX(50%); height: 58%; bottom: 9%; top: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
+  .pf-cover-bg::after { background: linear-gradient(180deg, rgba(6,6,10,.85) 0%, rgba(6,6,10,.25) 40%, rgba(6,6,10,.35) 70%, rgba(6,6,10,.85) 100%); }
   .track { display: block; width: auto; }
   .pf-sec { width: auto; height: auto; min-height: 100svh; padding: calc(var(--nav-h) + var(--s4)) var(--pad) var(--s6); grid-template-columns: repeat(4, 1fr); }
   .pf-lede { grid-column: 1 / -1; }
-  .pf-portrait { position: relative; right: auto; bottom: auto; grid-column: 1 / -1; grid-row: auto; justify-self: center; margin: var(--s3) 0 var(--s5); order: 3; }
-  .pf-portrait img { height: auto; width: min(52vw, 220px); }
   .pf-kinetic { grid-row: auto; order: 1; margin: var(--s3) 0 0; }
   .pf-k-row { font-size: 30px; }
   .pf-k-row.alt { display: none; }

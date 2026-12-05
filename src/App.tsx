@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initToolkit } from './toolkit3d';
 
-import portrait from './photos/portrait-neon.webp';
+import heroBg from './photos/hero-bg.webp';
 import remindOpening from './photos/remind-opening.jpg';
 import formaD from './photos/app-forma.jpg';
 import formaM from './photos/app-forma-m.jpg';
@@ -182,7 +182,7 @@ function Cover() {
       if (reduced) return;
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       tl.from('.pf-giant .pf-ch', { yPercent: 112, duration: 1.1, stagger: 0.045 }, 0.1)
-        .from('.pf-portrait', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power3.inOut' }, 0.35)
+        .from('.pf-cover-bg', { opacity: 0, scale: 1.06, duration: 1.4, ease: 'power3.out' }, 0.1)
         .from('.pf-who > *', { y: 26, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.9);
       const words = gsap.utils.toArray('.pf-role span');
       const cycle = gsap.timeline({ repeat: -1, delay: 1.6 });
@@ -195,18 +195,17 @@ function Cover() {
     return () => ctx.revert();
   }, []);
   return <section id="home" className="pf-sec pf-cover" data-nav="home" ref={root}>
+    <div className="pf-cover-bg" aria-hidden="true"><img src={heroBg} alt="" /></div>
     <div className="pf-giant" aria-label="Portfolio">{'PORTFOLIO'.split('').map((c, i) => <span key={i} className="pf-ch" aria-hidden="true">{c}</span>)}</div>
-    <figure className="pf-portrait">
-      <img src={portrait} alt="Portrait of Mohamed El Saeed" />
-      <figcaption><span>+ MOHAMED EL SAEED</span><span>CAIRO</span></figcaption>
-    </figure>
     <div className="pf-kinetic" aria-hidden="true">
       <div className="pf-k-row"><span>MOTION GRAPHICS ✦ KINETIC TYPE ✦ LOGO REVEALS ✦ ARABIC TYPE ✦ REACT ✦ STORY FIRST ✦&nbsp;</span><span>MOTION GRAPHICS ✦ KINETIC TYPE ✦ LOGO REVEALS ✦ ARABIC TYPE ✦ REACT ✦ STORY FIRST ✦&nbsp;</span></div>
       <div className="pf-k-row alt"><span>براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦ براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦&nbsp;</span><span>براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦ براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦&nbsp;</span></div>
     </div>
     <div className="pf-who">
-      <h1>MOHAMED EL SAEED</h1>
-      <p className="pf-role" aria-label="Motion designer and frontend developer"><span>MOTION DESIGNER</span><span>FRONTEND DEVELOPER</span></p>
+      <div>
+        <h1>MOHAMED EL SAEED</h1>
+        <p className="pf-role" aria-label="Motion designer and frontend developer"><span>MOTION DESIGNER</span><span>FRONTEND DEVELOPER</span></p>
+      </div>
     </div>
     <div className="pf-who-r"><p>SELECTED WORK · 2026</p></div>
   </section>;
