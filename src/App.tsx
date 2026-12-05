@@ -131,7 +131,7 @@ function Nav({ active }) {
   const [open, setOpen] = useState(false);
   const go = (id) => (e) => { e.preventDefault(); setOpen(false); scrollToId(id); };
   return <div className={'pf-nav' + (open ? ' is-open' : '')}>
-    <span className="pf-cur">{NAV_LABEL[active]}</span>
+    <span className="pf-cur">M.&nbsp;EL&nbsp;SAEED</span>
     <nav className="pf-pills" aria-label="Sections">
       {NAV.map((id) => <a key={id} href={`#${id}`} onClick={go(id)} className={id === active ? 'is-on' : ''} aria-current={id === active ? 'true' : undefined}>{NAV_LABEL[id]}</a>)}
     </nav>
@@ -200,6 +200,10 @@ function Cover() {
       <img src={portrait} alt="Portrait of Mohamed El Saeed" />
       <figcaption><span>+ MOHAMED EL SAEED</span><span>CAIRO</span></figcaption>
     </figure>
+    <div className="pf-kinetic" aria-hidden="true">
+      <div className="pf-k-row"><span>MOTION GRAPHICS ✦ KINETIC TYPE ✦ LOGO REVEALS ✦ ARABIC TYPE ✦ REACT ✦ STORY FIRST ✦&nbsp;</span><span>MOTION GRAPHICS ✦ KINETIC TYPE ✦ LOGO REVEALS ✦ ARABIC TYPE ✦ REACT ✦ STORY FIRST ✦&nbsp;</span></div>
+      <div className="pf-k-row alt"><span>براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦ براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦&nbsp;</span><span>براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦ براندك بيتحرك ✦ قصة قبل الحركة ✦ تصميم ✦ موشن ✦&nbsp;</span></div>
+    </div>
     <div className="pf-who">
       <h1>MOHAMED EL SAEED</h1>
       <p className="pf-role" aria-label="Motion designer and frontend developer"><span>MOTION DESIGNER</span><span>FRONTEND DEVELOPER</span></p>
