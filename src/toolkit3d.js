@@ -15,8 +15,8 @@ function makeTexture(label, color) {
   c.width = c.height = s;
   const g = c.getContext('2d');
   const grad = g.createRadialGradient(s * 0.38, s * 0.34, s * 0.08, s / 2, s / 2, s / 2);
-  grad.addColorStop(0, '#ffffff');
-  grad.addColorStop(0.25, color);
+  grad.addColorStop(0, '#d9d2f5');
+  grad.addColorStop(0.22, color);
   grad.addColorStop(1, '#0a0a12');
   g.fillStyle = grad;
   g.fillRect(0, 0, s, s);
@@ -68,7 +68,7 @@ export function initToolkit(canvas, skills, { reduced = false } = {}) {
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 1.1, 0.55, 0.62);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.85, 0.5, 0.7);
   composer.addPass(bloom);
 
   const pointer = new THREE.Vector2(10, 10);
